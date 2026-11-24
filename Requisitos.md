@@ -1,8 +1,6 @@
 # Requisitos
 
-Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado (justificar ou mover para trabalhos futuros)
-
-> ⚠️ **Revise os status antes de publicar.** Eles foram levantados a partir do código em 22/11/2026.
+Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado
 
 ## Requisitos Funcionais
 
@@ -22,7 +20,7 @@ Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado (ju
 | RF12 | Bloquear participação ao atingir o limite | ✅ | `EventService.JoinAsync` |
 | RF13 | Organizador vê lista de participantes | ✅ | `GET /api/event/{id}/participants` |
 | RF14 | Participantes comentam em eventos | ✅ | `POST /api/comment/create` |
-| RF15 | Notificações (confirmação, cancelamento, alteração) | ❌ | Apenas feedback visual (toaster). **Definir: implementar ou declarar como trabalho futuro** |
+| RF15 | Notificações (confirmação, cancelamento, alteração) | ❌ | Apenas feedback visual (toaster). Vai ser trabalho futuro
 | RF16 | Denunciar usuários | ✅ | `POST /api/report/create` |
 | RF17 | Denunciar eventos | ✅ | `POST /api/report/event` |
 | RF18 | Admin analisa denúncias e modera | ✅ | `GET/PATCH /api/admin/reports` · tela `/admin` |
@@ -54,7 +52,7 @@ Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado (ju
 | Código | Regra | Onde é garantida |
 |---|---|---|
 | RN01 | Só usuários autenticados criam, editam ou participam de eventos | `[Authorize]` nos endpoints + `authGuard` no front |
-| RN02 | Só participantes confirmados comentam | ❌ `CommentService.CreateAsync` **não verifica** se o autor participa do evento — qualquer usuário logado comenta via API |
+| RN02 | Só participantes confirmados comentam | ❌ `CommentService.CreateAsync` Não vai ser necessário estar no evento para comentar, pois com essa regra é impossível de um usuário fazer alguma pergunta antes de participar do evento
 | RN03 | Eventos têm limite máximo de participantes | `Event.MaxCapacity` |
 | RN04 | Limite atingido bloqueia novas inscrições | `EventService.JoinAsync` |
 | RN05 | Organizador edita/cancela antes da realização | `EventService.UpdateAsync` / `CancelAsync` |
