@@ -16,7 +16,7 @@ Três atores usam o sistema: **Participante**, **Organizador** e **Administrador
 |---|---|---|---|
 | Web App | Angular 22 + Tailwind | Azure App Service (`gatherly-front`) | Interface do usuário |
 | API | ASP.NET Core / .NET 10 | Azure App Service (`gatherly-api`) | Regras de negócio, autenticação, REST/JSON |
-| Banco de dados | PostgreSQL 17 | `<informar: Azure Database for PostgreSQL?>` | Persistência relacional |
+| Banco de dados | PostgreSQL 17 | Banco de Dados do Azure para servidor flexível do PostgreSQL(`gatherly-db`) | Persistência relacional |
 | Armazenamento de imagens | Azure Blob Storage (container `uploads`) | Azure Storage | Fotos de perfil e imagens de eventos |
 | Serviços externos | Photon / Nominatim (OpenStreetMap), IBGE | Terceiros | Busca de endereço e lista de cidades |
 
