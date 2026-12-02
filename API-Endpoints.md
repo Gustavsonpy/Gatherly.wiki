@@ -18,7 +18,7 @@ Erros de validação retornam `400` no formato:
 |---|---|---|---|
 | POST | `/login` | | Login com e-mail e senha → JWT |
 | POST | `/user/create` | | Cadastro |
-| GET | `/user` | | Lista perfis públicos |
+| GET | `/user` | 🔒 | Lista perfis públicos |
 | GET | `/user/{id}` | | Perfil público (sem e-mail) |
 | GET | `/user/me` | 🔒 | Dados do usuário logado |
 | PUT | `/user/me` | 🔒 | Atualiza perfil |
@@ -50,13 +50,31 @@ Erros de validação retornam `400` no formato:
 | GET | `/comment` | | Lista comentários |
 | GET | `/comment/{eventId}` | | Comentários de um evento |
 | GET | `/category` | | Lista categorias |
-| POST | `/category/create` | 🔒 | Cria categoria |
-| POST | `/rate/create` | 🔒 | Avalia um participante (1–5) |
+| POST | `/category/create` | 👑 | Cria categoria (só admin) |
+| POST | `/rate/create` | 🔒 | Avalia um participante (1–5, uma vez por pessoa por evento) |
 | GET | `/rate/user/{userId}` | 🔒 | Avaliações recebidas |
 | GET | `/rate/{userId}/score` | | Nota média |
 | GET | `/report-reasons` | | Motivos de denúncia |
 | POST | `/report/create` | 🔒 | Denuncia usuário |
 | POST | `/report/event` | 🔒 | Denuncia evento |
+
+## Notificações
+
+| Método | Rota | | Descrição |
+|---|---|---|---|
+| GET | `/notification` | 🔒 | Notificações do usuário logado |
+| PUT | `/notification/{id}/read` | 🔒 | Marca uma notificação como lida |
+| PUT | `/notification/read-all` | 🔒 | Marca todas como lidas |
+
+## Principais validações
+
+| Recurso | Regra |
+|---|---|
+| Cadastro / perfil | Nome e cidade só com letras; e-mail em formato válido e único; idade entre 13 e 120 anos |
+| Evento (criar **e** editar) | Título obrigatório; início no futuro; **2 a 1000 vagas**; cidade só com letras; endereço com letras; categoria existente; imagem enviada pela própria API |
+| Avaliação | Comentário com no máximo 300 caracteres |
+| Denúncia | Descrição com no máximo 1000 caracteres; **obrigatória** quando o motivo é "Outro" |
+| Categoria | Nome obrigatório, no máximo 100 caracteres, único |
 
 ## Administração 👑
 

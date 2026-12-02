@@ -12,9 +12,9 @@
 | Camada | Mecanismo |
 |---|---|
 | Rotas do front | `authGuard` (login) e `adminGuard` (admin) em `app.routes.ts` |
-| Endpoints da API | `[Authorize]` e `[Authorize(Roles = "Admin")]` |
+| Endpoints da API | `[Authorize]` e `[Authorize(Roles = "Admin")]` (painel admin e criação de categorias); a listagem de usuários exige login |
 | Revalidação | Em `Program.cs` (`OnTokenValidated`), cada requisição confere no banco se o usuário existe, **se não está suspenso** e se ainda é admin |
-| Regras de propriedade | Serviços conferem o dono do recurso (ex.: só o organizador edita/cancela/exclui o evento) |
+| Regras de propriedade | Serviços conferem o dono do recurso (ex.: só o organizador edita/cancela/exclui o evento; cada usuário só lê/marca as próprias notificações) |
 
 O ID do usuário vem **sempre do token** (`ICurrentUserService`), nunca do corpo da requisição — evita que alguém aja em nome de outro.
 
@@ -28,6 +28,8 @@ O ID do usuário vem **sempre do token** (`ICurrentUserService`), nunca do corpo
 | XSS | Angular escapa interpolações por padrão |
 | Exposição de dados | DTOs públicos (`UserPublicDTO`) sem e-mail, data de nascimento ou flags |
 | Configuração insegura | Segredos em variáveis de ambiente / App Settings; `appsettings.Local.json` no `.gitignore`; CORS restrito às origens do front |
+| Negação de serviço por regex (ReDoS) | Expressões de validação (`UserFieldValidator`) com **tempo limite de 100 ms** |
+| Entrada inválida | DTOs com `[Required]`/`[MaxLength]`/`[Range]` + validações nos serviços; limites de texto em avaliações e denúncias |
 | Upload malicioso | `ImageFileValidator` valida tamanho, extensão e a **assinatura binária** (magic bytes) do arquivo |
 | Componentes vulneráveis | Dependabot + SonarCloud |
 
@@ -39,7 +41,7 @@ O ID do usuário vem **sempre do token** (`ICurrentUserService`), nunca do corpo
 |---|---|
 | Nome, foto, descrição, cidade | Perfil público e descoberta de eventos na cidade |
 | E-mail | Login (não é exibido a outros usuários) |
-| Data de nascimento | `<justificar: ex. restrição de idade mínima>` |
+| Data de nascimento | Garantir a idade mínima de 13 anos para usar a plataforma |
 | Senha | Autenticação (somente o hash) |
 | Participações, comentários, avaliações | Funcionamento do serviço |
 | Denúncias | Moderação e segurança da comunidade |

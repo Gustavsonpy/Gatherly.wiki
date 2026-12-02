@@ -20,7 +20,7 @@ Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado
 | RF12 | Bloquear participação ao atingir o limite | ✅ | `EventService.JoinAsync` |
 | RF13 | Organizador vê lista de participantes | ✅ | `GET /api/event/{id}/participants` |
 | RF14 | Participantes comentam em eventos | ✅ | `POST /api/comment/create` |
-| RF15 | Notificações (confirmação, cancelamento, alteração) | ❌ | Apenas feedback visual (toaster). Vai ser trabalho futuro
+| RF15 | Notificações (confirmação, cancelamento, alteração) | ✅ | Alteração e cancelamento geram notificação no app (`/api/notification` · sino na sidebar); confirmação de participação aparece no toaster. E-mail/push ficam como trabalho futuro |
 | RF16 | Denunciar usuários | ✅ | `POST /api/report/create` |
 | RF17 | Denunciar eventos | ✅ | `POST /api/report/event` |
 | RF18 | Admin analisa denúncias e modera | ✅ | `GET/PATCH /api/admin/reports` · tela `/admin` |
@@ -38,10 +38,10 @@ Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado
 | RNF01 | Resposta em até 3 s | `<medir e registrar — ver Observabilidade>` |
 | RNF02 | Disponibilidade mínima de 95% | Azure App Service + health checks `<registrar uptime medido>` |
 | RNF03 | Senhas criptografadas e dados protegidos | Hash BCrypt, HTTPS, JWT |
-| RNF04 | Responsivo (mobile e desktop) | Tailwind CSS com breakpoints `md:` |
+| RNF04 | Responsivo (mobile e desktop) | Tailwind CSS com breakpoints `md:`; tema claro/escuro |
 | RNF05 | Navegadores modernos | Build Angular para navegadores evergreen |
 | RNF06 | Suportar crescimento gradual | API stateless (JWT), banco gerenciado, App Service escalável |
-| RNF07 | Interface intuitiva | Protótipos no Figma, feedback por toaster |
+| RNF07 | Interface intuitiva | Protótipos no Figma, feedback por toaster, modais de confirmação, modo escuro |
 | RNF08 | Integridade dos dados | Constraints e índices únicos no PostgreSQL (EF Core configurations) |
 | RNF09 | Backup periódico | `<descrever backup do PostgreSQL na Azure>` |
 | RNF10 | Registrar ações importantes, inclusive administrativas | `ILogger` nos serviços (ex.: `AdminService`) |
@@ -53,16 +53,20 @@ Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado
 |---|---|---|
 | RN01 | Só usuários autenticados criam, editam ou participam de eventos | `[Authorize]` nos endpoints + `authGuard` no front |
 | RN02 | Só participantes confirmados comentam | ❌ `CommentService.CreateAsync` Não vai ser necessário estar no evento para comentar, pois com essa regra é impossível de um usuário fazer alguma pergunta antes de participar do evento
-| RN03 | Eventos têm limite máximo de participantes | `Event.MaxCapacity` |
+| RN03 | Eventos têm limite máximo de participantes | `Event.MaxCapacity` (entre 2 e 1000) |
 | RN04 | Limite atingido bloqueia novas inscrições | `EventService.JoinAsync` |
 | RN05 | Organizador edita/cancela antes da realização | `EventService.UpdateAsync` / `CancelAsync` |
 | RN06 | Participante cancela presença antes do início | `EventService.LeaveAsync` |
 | RN07 | Usuários denunciados são analisados pela moderação | `AdminService.UpdateReportStatusAsync` |
 | RN08 | Conteúdo inadequado pode ser removido pela administração | `AdminService.DeleteCommentAsync` / `CancelEventAsync` |
-| RN09 | Evento exige título, descrição, data, horário e local | Validações do `CreateEventDTO` |
+| RN09 | Evento exige título, descrição, data, horário e local | Validações do `CreateEventDTO`, reaproveitadas na edição (`UpdateEventDTO` herda dele) |
 | RN10 | Não permite eventos com data retroativa | `EventService.CreateAsync` |
 | RN11 | Só o criador gerencia o evento | Verificação do `UserId` no `EventService` |
-| RN12 | Notificações de eventos | ❌ ver RF15 |
+| RN12 | Notificações de eventos | `NotificationService` chamado em `EventService.UpdateAsync` / `CancelAsync` |
 | RN13 | Filtros por categoria, localização ou data | Tela `/events` |
 | RN14 | Registrar interações principais (auditoria) | Logs da aplicação |
 | RN15 | Usuários suspensos não usam funcionalidades sociais | `OnTokenValidated` em `Program.cs` rejeita token de suspensos |
+| RN16 | Usuário precisa ter entre 13 e 120 anos | `UserService` (cadastro e edição de perfil) |
+| RN17 | Cada pessoa avalia outra só uma vez por evento | `UserRatingService` + índice único |
+| RN18 | Denúncia com motivo "Outro" exige descrição | `UserReportService` |
+| RN19 | Só administradores criam categorias | `[Authorize(Roles = "Admin")]` no `CategoryController` |

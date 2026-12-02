@@ -4,7 +4,7 @@ Banco **PostgreSQL**, mapeado com **Entity Framework Core** (code-first). As res
 
 ![DER](https://raw.githubusercontent.com/Gustavsonpy/Gatherly/main/img_readme/DER_CORRIGIDO.png)
 
-> ⚠️ O DER acima é da RFC. Desde então o modelo evoluiu (data de fim, cancelamento, endereço detalhado, `LeftAt`, denúncia de evento, remoção de nível). **Atualize a imagem** para refletir as entidades abaixo.
+> ⚠️ O DER acima é da RFC. Desde então o modelo evoluiu (data de fim, cancelamento, endereço detalhado, `LeftAt`, denúncia de evento, remoção de nível, notificações). **Atualize a imagem** para refletir as entidades abaixo.
 
 ## Entidades
 
@@ -53,8 +53,18 @@ Banco **PostgreSQL**, mapeado com **Entity Framework Core** (code-first). As res
 ### UserReport
 `Id`, `ReporterId`, `ReportedUserId?` (nulo = denúncia do evento), `EventId`, `Reason` (enum `ReportReason`), `Description`, `Status` (`Pending`, `Resolved`, `Dismissed`), `CreatedAt`. Índices únicos impedem denúncia duplicada pelo mesmo motivo.
 
+### Notification
+| Campo | Tipo | Observação |
+|---|---|---|
+| Id | Guid | PK |
+| Message | string | obrigatório, até 300 caracteres |
+| CreatedAt | DateTime | |
+| ReadAt | DateTime? | nulo = não lida |
+| UserId | Guid | FK → User (destinatário), indexado |
+| EventId | Guid | FK → Event |
+
 ### Category
-`Id`, `Name` (**único**). Ex.: esportes, games, música, tecnologia, gastronomia, arte, outros.
+`Id`, `Name` (**único**, até 100 caracteres). Ex.: esportes, games, música, tecnologia, gastronomia, arte, variado. Só administradores criam categorias.
 
 ## Relacionamentos
 
@@ -65,11 +75,12 @@ Event 1──N Comment ──N──1 User
 Category 1──N Event
 UserRating:  User (avaliador) → User (avaliado) no contexto de um Event
 UserReport:  User (denunciante) → User? / Event
+Notification: User 1──N Notification N──1 Event
 ```
 
 ## Migrations
 
-O schema é versionado por migrations do EF Core (23 até 21/11/2026). Principais marcos:
+O schema é versionado por migrations do EF Core (25 até 30/11/2026). Principais marcos:
 
 | Migration | O que fez |
 |---|---|
@@ -83,6 +94,7 @@ O schema é versionado por migrations do EF Core (23 até 21/11/2026). Principai
 | `AddEventPlaceDetails` | Endereço detalhado e coordenadas |
 | `AddEventReport` | Denúncia de evento |
 | `RemoveEventLevel` | Remoção do campo "nível" |
+| `AddNotification` | Tabela de notificações |
 
 Comandos úteis:
 

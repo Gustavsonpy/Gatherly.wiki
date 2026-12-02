@@ -6,10 +6,10 @@ O projeto é desenvolvido com **TDD** (teste primeiro, vermelho → verde → re
 
 Meta do playbook (Web Apps): **75% no backend** e **25% no frontend**.
 
-| Parte | Medido em 22/11/2026 | Meta | Situação |
+| Parte | Medido em 01/12/2026 | Meta | Situação |
 |---|---|---|---|
-| Backend (linhas) | **91,6%** (branches 82,8%) — 255 testes | 75% | ✅ |
-| Frontend (linhas) | **62,4%** (statements 64,2%) | 25% | ✅ |
+| Backend (linhas) | **93,7%** (branches 86,2%) — 321 testes | 75% | ✅ |
+| Frontend (linhas) | **66,4%** (statements 68,4%) — 263 testes em 41 arquivos | 25% | ✅ |
 
 > Atualize esta tabela antes da prova de autoria. O valor oficial também aparece no [SonarCloud](https://sonarcloud.io/project/overview?id=Gustavsonpy_Gatherly).
 
@@ -17,11 +17,12 @@ Meta do playbook (Web Apps): **75% no backend** e **25% no frontend**.
 
 | Pasta | O que testa |
 |---|---|
-| `Services/` | Regras de negócio de cada serviço (eventos, usuários, comentários, avaliações, denúncias, storage de imagens) |
+| `Services/` | Regras de negócio de cada serviço (eventos, usuários, comentários, avaliações, denúncias, notificações, storage de imagens) |
 | `Repositories/` | Consultas do EF Core |
 | `Controllers/` | Status HTTP e mapeamento de `Result<T>` |
 | `Admin/` | Moderação |
 | `Integration/` | Requisições HTTP reais contra a API em memória (`WebApplicationFactory`) — inclui autenticação JWT e papéis |
+| `Dto/` | Validações declarativas dos DTOs (`[Required]`, `[Range]`, `[MaxLength]`) |
 | `Common/` | `Result`, validação de imagem, contratos dos DTOs |
 | `Helpers/` | Banco InMemory isolado por teste, dados de teste, fábricas de arquivos |
 
@@ -48,7 +49,8 @@ O `angular.json` define um piso de 30% em statements/linhas — abaixo disso o c
 
 - Projeto `Gustavsonpy_Gatherly`, organização `gustavsonpy`.
 - Roda a cada push/PR no job `backend` do CI, enviando a cobertura do back (OpenCover) e do front (LCOV).
-- Issues de bugs/code smells apontadas pelo Sonar são tratadas em PRs próprios (ex.: PRs #30 e #36).
+- Migrations ficam fora da cobertura e da detecção de duplicação (`sonar.cpd.exclusions`), por serem código gerado.
+- Issues de bugs/code smells apontadas pelo Sonar são tratadas em PRs próprios (ex.: PRs #30, #36 e #39).
 
 ## Revisão por pares (PAC VIII)
 

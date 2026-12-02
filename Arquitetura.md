@@ -80,11 +80,13 @@ PostgreSQL
 ```
 app/
 ├── core/          # Serviços HTTP e estado por domínio (auth, event, user, comments, rating,
-│                  #  report, admin, category, places), guards e interceptor de autenticação
+│                  #  report, admin, category, places, notification, theme, confirm, forms),
+│                  #  guards e interceptor de autenticação
 ├── pages/         # Telas roteadas: homepage, events, my-events, history, settings, register, admin
 ├── features/auth/ # Tela de login
 ├── components/    # Componentes reutilizáveis: card-event, event-carousel, mini-map, report-modal,
-│                  #  user-rating-modal, sidebar, toaster, input, buttons...
+│                  #  user-rating-modal, confirm-modal, notification-bell, sidebar, toaster,
+│                  #  input, buttons...
 ├── enum/          # Tipos do toaster
 ├── testing/       # Helpers de teste
 └── app.routes.ts  # Rotas com lazy loading (loadComponent) e guards
@@ -92,6 +94,8 @@ app/
 
 - **Standalone components** + **lazy loading** em todas as rotas;
 - **Guards:** `authGuard` (exige login) e `adminGuard` (exige papel admin);
+- **Tema claro/escuro:** `ThemeService` aplica a classe `dark` no `<html>` (variante `dark:` do Tailwind), salva a escolha no `localStorage` e, na primeira visita, segue a preferência do sistema operacional;
+- **Confirmação de ações:** `ConfirmService` + `confirm-modal` pedem confirmação antes de ações destrutivas (cancelar ou excluir evento, suspender usuário, remover comentário no painel admin);
 - **Ambientes:** `src/environments/environment.ts` (API local) e `environment.prod.ts` (API na Azure).
 
 ## Visão de implantação

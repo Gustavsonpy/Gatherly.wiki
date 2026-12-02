@@ -21,7 +21,7 @@ Eventos informais são cancelados por falta de participantes, e a organização 
 
 ## A solução
 
-Um único lugar onde o organizador publica o evento (data, local no mapa, categoria e limite de vagas) e as pessoas da cidade confirmam presença, conversam nos comentários e, depois do evento, avaliam umas às outras — criando confiança para o próximo encontro.
+Um único lugar onde o organizador publica o evento (data, local no mapa, categoria e limite de vagas) e as pessoas da cidade confirmam presença, conversam nos comentários, são **notificadas** de alterações ou cancelamentos e, depois do evento, avaliam umas às outras — criando confiança para o próximo encontro.
 
 ---
 
@@ -49,7 +49,7 @@ Um único lugar onde o organizador publica o evento (data, local no mapa, catego
 
 | Camada | Tecnologia |
 |---|---|
-| Frontend | Angular 22 (standalone components, signals), Tailwind CSS 4, Leaflet (mapa) |
+| Frontend | Angular 22 (standalone components, signals), Tailwind CSS 4 (com modo escuro), Leaflet (mapa) |
 | Backend | ASP.NET Core (.NET 10), Entity Framework Core, JWT, BCrypt |
 | Banco de dados | PostgreSQL 17 |
 | Armazenamento de imagens | Azure Blob Storage (produção) / disco local (desenvolvimento) |

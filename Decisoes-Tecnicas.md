@@ -82,3 +82,20 @@ Registro das principais decisões de arquitetura no formato **ADR** (*Architectu
 
 - **Contexto:** projeto individual — o playbook desaconselha Scrum e indica Kanban.
 - **Decisão:** fluxo contínuo com issues e PRs no GitHub `<informar: GitHub Projects? link do quadro>`.
+
+## ADR-014 — Notificações dentro do app (sem e-mail/push)
+
+- **Contexto:** RF15 pede avisar participantes quando um evento é alterado ou cancelado; e-mail e push exigem serviços externos, custo e configuração extra.
+- **Decisão:** tabela `Notification` no PostgreSQL; o `EventService` chama o `NotificationService` ao editar/cancelar; o front exibe um sino com contador de não lidas.
+- **Consequências:** ✅ simples, sem dependência externa e totalmente testável; ⚠️ o usuário só vê a notificação ao abrir o app — e-mail/push ficam como evolução futura.
+
+## ADR-015 — Modo escuro com Tailwind (`dark:`) e `localStorage`
+
+- **Decisão:** `ThemeService` alterna a classe `dark` no `<html>`; a escolha fica salva no navegador e, na primeira visita, segue `prefers-color-scheme`.
+- **Consequências:** ✅ sem mudança no backend; ✅ respeita a preferência do sistema operacional; ⚠️ cada componente precisa declarar suas cores `dark:`.
+
+## ADR-016 — Edição de evento reaproveita as regras da criação
+
+- **Contexto:** a edição tinha um DTO próprio e validações diferentes da criação, permitindo dados que a criação rejeitava.
+- **Decisão:** `UpdateEventDTO` herda de `CreateEventDTO` e o serviço aplica as mesmas checagens (título, local, vagas, imagem, categoria).
+- **Consequências:** ✅ uma única fonte de regras, sem duplicação; ✅ menos bugs de inconsistência.
