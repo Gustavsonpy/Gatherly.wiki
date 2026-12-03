@@ -35,15 +35,15 @@ Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado
 
 | Código | Requisito | Como é atendido |
 |---|---|---|
-| RNF01 | Resposta em até 3 s | `<medir e registrar — ver Observabilidade>` |
-| RNF02 | Disponibilidade mínima de 95% | Azure App Service + health checks `<registrar uptime medido>` |
+| RNF01 | Resposta em até 3 s | Tempo de resposta de cada rota monitorado no Application Insights (ver [Observabilidade](Observabilidade)) |
+| RNF02 | Disponibilidade mínima de 95% | Azure App Service + health checks (`/health`, `/health/db`), acompanhados pelo Application Insights |
 | RNF03 | Senhas criptografadas e dados protegidos | Hash BCrypt, HTTPS, JWT |
 | RNF04 | Responsivo (mobile e desktop) | Tailwind CSS com breakpoints `md:`; tema claro/escuro |
 | RNF05 | Navegadores modernos | Build Angular para navegadores evergreen |
 | RNF06 | Suportar crescimento gradual | API stateless (JWT), banco gerenciado, App Service escalável |
 | RNF07 | Interface intuitiva | Protótipos no Figma, feedback por toaster, modais de confirmação, modo escuro |
 | RNF08 | Integridade dos dados | Constraints e índices únicos no PostgreSQL (EF Core configurations) |
-| RNF09 | Backup periódico | `<descrever backup do PostgreSQL na Azure>` |
+| RNF09 | Backup periódico | Backup automático do Banco de Dados do Azure para PostgreSQL (servidor flexível), com retenção padrão de 7 dias e restauração para qualquer ponto nesse período (*point-in-time restore*) |
 | RNF10 | Registrar ações importantes, inclusive administrativas | `ILogger` nos serviços (ex.: `AdminService`) |
 | RNF11 | Arquitetura cliente-servidor com banco relacional | Angular + ASP.NET Core + PostgreSQL |
 

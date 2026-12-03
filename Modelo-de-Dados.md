@@ -2,9 +2,109 @@
 
 Banco **PostgreSQL**, mapeado com **Entity Framework Core** (code-first). As restrições ficam em `project/API/Data/Configurations/*` (Fluent API) e o histórico do schema em `project/API/Migrations/`.
 
-![DER](https://raw.githubusercontent.com/Gustavsonpy/Gatherly/main/img_readme/DER_CORRIGIDO.png)
+## DER atual
 
-> ⚠️ O DER acima é da RFC. Desde então o modelo evoluiu (data de fim, cancelamento, endereço detalhado, `LeftAt`, denúncia de evento, remoção de nível, notificações). **Atualize a imagem** para refletir as entidades abaixo.
+Gerado a partir das entidades em `project/API/Models`:
+
+```mermaid
+erDiagram
+    USER ||--o{ EVENT : organiza
+    USER ||--o{ EVENT_PARTICIPANT : participa
+    EVENT ||--o{ EVENT_PARTICIPANT : tem
+    CATEGORY ||--o{ EVENT : classifica
+    EVENT ||--o{ COMMENT : recebe
+    USER ||--o{ COMMENT : escreve
+    USER ||--o{ USER_RATING : avalia
+    USER ||--o{ USER_RATING : "é avaliado"
+    EVENT ||--o{ USER_RATING : contexto
+    USER ||--o{ USER_REPORT : denuncia
+    USER |o--o{ USER_REPORT : "é denunciado"
+    EVENT ||--o{ USER_REPORT : contexto
+    USER ||--o{ NOTIFICATION : recebe
+    EVENT ||--o{ NOTIFICATION : origina
+
+    USER {
+        Guid Id PK
+        string Name
+        string Email UK
+        DateTime Birthday
+        string HashPassword
+        string Description
+        string City
+        string UrlPhoto
+        bool IsSuspended
+        bool IsAdmin
+        DateTime RegisterDate
+    }
+    EVENT {
+        Guid Id PK
+        string Title
+        string Description
+        DateTime DateTimeStart
+        DateTime DateTimeEnd
+        string Localization
+        string City
+        string PlaceName
+        string Street
+        string District
+        string State
+        double Latitude
+        double Longitude
+        int MaxCapacity
+        string UrlImage
+        DateTime RegisterDate
+        DateTime CanceledAt
+        Guid UserId FK
+        Guid CategoryId FK
+    }
+    EVENT_PARTICIPANT {
+        Guid Id PK
+        Guid UserId FK
+        Guid EventId FK
+        DateTime RegisterDate
+        DateTime LeftAt
+    }
+    CATEGORY {
+        Guid Id PK
+        string Name UK
+    }
+    COMMENT {
+        Guid Id PK
+        string Text
+        DateTime RegisterDate
+        Guid EventId FK
+        Guid UserId FK
+    }
+    USER_RATING {
+        Guid Id PK
+        int Rate
+        string Description
+        DateTime CreatedAt
+        Guid ReporterId FK
+        Guid RatedUserId FK
+        Guid EventId FK
+    }
+    USER_REPORT {
+        Guid Id PK
+        Guid ReporterId FK
+        Guid ReportedUserId FK
+        Guid EventId FK
+        int Reason
+        string Description
+        string Status
+        DateTime CreatedAt
+    }
+    NOTIFICATION {
+        Guid Id PK
+        string Message
+        DateTime CreatedAt
+        DateTime ReadAt
+        Guid UserId FK
+        Guid EventId FK
+    }
+```
+
+O DER original, da RFC, continua disponível [aqui](https://raw.githubusercontent.com/Gustavsonpy/Gatherly/main/img_readme/DER_CORRIGIDO.png) para comparação. Desde então o modelo ganhou: data de fim, cancelamento, endereço detalhado com coordenadas, `LeftAt`, denúncia de evento e notificações; o campo "nível" foi removido.
 
 ## Entidades
 

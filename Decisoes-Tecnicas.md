@@ -2,8 +2,6 @@
 
 Registro das principais decisões de arquitetura no formato **ADR** (*Architecture Decision Record*): contexto → decisão → consequências. Novas decisões devem ser adicionadas no fim, com número sequencial.
 
-> 💡 Revise e complemente com as suas próprias palavras — na prova de autoria você precisa justificar cada uma.
-
 ---
 
 ## ADR-001 — Arquitetura cliente-servidor com SPA + API REST
@@ -16,14 +14,14 @@ Registro das principais decisões de arquitetura no formato **ADR** (*Architectu
 
 - **Contexto:** era preciso uma stack tipada, performática e com bom suporte a APIs e ORM.
 - **Decisão:** C# com ASP.NET Core.
-- **Alternativas consideradas:** `<preencher: ex. Node/Express, Spring Boot>`.
+- **Alternativas consideradas:** Spring Boot (Java). As duas stacks atenderiam o projeto; a escolha do .NET foi para aprofundar o aprendizado na plataforma, que é muito usada no mercado de trabalho.
 - **Consequências:** ✅ injeção de dependência nativa, JWT e OpenAPI prontos; ✅ integração natural com a Azure.
 
 ## ADR-003 — Angular no frontend
 
 - **Contexto:** muitas telas com formulários, rotas protegidas e estado por domínio.
 - **Decisão:** Angular com standalone components, signals e lazy loading.
-- **Alternativas consideradas:** `<preencher: ex. React>`.
+- **Alternativas consideradas:** React. Por ser uma biblioteca, o React deixaria rotas, injeção de dependência e chamadas HTTP para bibliotecas escolhidas à parte; o Angular já traz isso integrado (router, serviços, guards e interceptors), o que se encaixa num sistema com muitas telas e rotas protegidas.
 - **Consequências:** ✅ estrutura opinativa (serviços, guards, interceptors) favorece a organização; ⚠️ curva de aprendizado maior.
 
 ## ADR-004 — PostgreSQL + Entity Framework Core (code-first)
@@ -71,7 +69,11 @@ Registro das principais decisões de arquitetura no formato **ADR** (*Architectu
 
 - **Contexto:** o playbook proíbe Vercel/Netlify/Render e deploy manual via SSH/FTP; exige CI/CD e ambiente de nuvem estável.
 - **Decisão:** dois App Services (`gatherly-api` e `gatherly-front`) com deploy automatizado a cada push na `main`, usando créditos do GitHub Student Pack.
-- **Consequências:** ✅ deploy rastreável e reproduzível; ⚠️ App Service ainda abstrai parte da infra — justificar o domínio técnico do ambiente (configuração, variáveis, logs).
+- **Consequências:** ✅ deploy rastreável e reproduzível; ⚠️ o App Service abstrai parte da infraestrutura, então o controle do ambiente é feito explicitamente:
+  - **Configuração:** segredos e parâmetros ficam em *Application Settings* (`ConnectionStrings__DefaultConnection`, `Jwt__*`, `AzureStorage__ConnectionString`, `Cors__FrontendOrigin`), nunca no repositório;
+  - **Deploy:** feito só pelo pipeline: a API por *zip deploy* depois de testes, SonarCloud e build das imagens Docker; o front autenticando na Azure por **OIDC**, sem senha salva;
+  - **Saúde e logs:** `/health` e `/health/db` expostos pela API; logs do `ILogger` no *Log Stream* do App Service;
+  - **Portabilidade:** os mesmos serviços sobem localmente por Docker Compose (ADR-012), então o sistema não depende do App Service para rodar.
 
 ## ADR-012 — Docker para ambiente local reproduzível
 
@@ -81,7 +83,8 @@ Registro das principais decisões de arquitetura no formato **ADR** (*Architectu
 ## ADR-013 — Kanban como processo
 
 - **Contexto:** projeto individual — o playbook desaconselha Scrum e indica Kanban.
-- **Decisão:** fluxo contínuo com issues e PRs no GitHub `<informar: GitHub Projects? link do quadro>`.
+- **Decisão:** fluxo contínuo, sem sprints: cada tarefa ou bug vira uma **issue** no GitHub, é desenvolvida numa branch própria e entra na `main` por **pull request**, fechando a issue com `Closes #N`.
+- **Consequências:** ✅ o histórico de issues e PRs registra o que foi feito e por quê; ✅ sem cerimônias que não fazem sentido para uma pessoa só.
 
 ## ADR-014 — Notificações dentro do app (sem e-mail/push)
 

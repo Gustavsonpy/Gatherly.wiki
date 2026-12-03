@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| 🌐 Aplicação em produção | gatherly-front-c2bghkabgvaraefc.belgiumcentral-01.azurewebsites.net |
+| 🌐 Aplicação em produção | https://gatherly-front-c2bghkabgvaraefc.belgiumcentral-01.azurewebsites.net |
 | 🔌 API (health check) | https://gatherly-api-ewffe4anekgee5c0.chilecentral-01.azurewebsites.net/health |
 | 📦 Repositório | https://github.com/Gustavsonpy/Gatherly |
 | 🔎 Qualidade (SonarCloud) | https://sonarcloud.io/project/overview?id=Gustavsonpy_Gatherly |

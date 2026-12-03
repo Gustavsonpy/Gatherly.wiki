@@ -8,11 +8,13 @@ Todo o deploy é **automatizado pelo GitHub Actions** — não há deploy manual
 |---|---|---|
 | **Desenvolvimento** | Máquina local (Docker Compose ou `dotnet run` + `ng serve`) | Manualmente pelo desenvolvedor |
 | **Produção** | Azure App Service `gatherly-api` + `gatherly-front` | Push/merge na `main` |
-| **Staging** | `<não existe — ver "pendências">` | — |
+| **Staging** | Não há ambiente de staging separado | — |
 
 Configuração por ambiente:
 - **API:** `appsettings.json` (base) + `appsettings.Local.json` em dev; em produção, **Application Settings** do App Service (`ConnectionStrings__DefaultConnection`, `Jwt__Key`, `Jwt__Issuer`, `AzureStorage__ConnectionString`, `Cors__FrontendOrigin`). Nenhum segredo fica no repositório.
 - **Frontend:** `environment.ts` (dev) e `environment.prod.ts` (produção), trocados no build `--configuration production`.
+
+**Por que não há staging:** o projeto é individual e a versão que chega à produção já passou por toda a validação do pipeline: testes do back e do front, análise do SonarCloud e build das imagens Docker, rodados em cada pull request antes do merge na `main`. O ambiente de desenvolvimento local, com Docker Compose, reproduz a mesma composição de produção (API, front e PostgreSQL).
 
 ## Pipelines
 
@@ -63,14 +65,22 @@ Dispara em push na `main` (ou manualmente via `workflow_dispatch`): instala depe
 
 ## Migrations em produção
 
-A API **não** aplica migrations automaticamente na inicialização. `<descrever como você aplica: ex. "dotnet ef database update" apontando para o banco de produção, ou script SQL gerado com "dotnet ef migrations script">`.
+A API **não** aplica migrations automaticamente na inicialização: alterar o schema de produção é uma ação deliberada, separada do deploy do código. Para aplicar as migrations pendentes no banco da Azure:
+
+```bash
+cd project/API
+dotnet ef database update --connection "<connection string do banco de produção>"
+```
+
+Como alternativa, `dotnet ef migrations script --idempotent` gera um script SQL que pode ser revisado antes e executado no banco.
 
 ## Rollback
 
-`<descrever — sugestões:>`
-- Reverter o commit problemático na `main` (`git revert`) → o pipeline publica a versão anterior;
-- Ou reexecutar (Re-run) o workflow de um commit anterior pela aba **Actions**;
-- Migrations com quebra de schema exigem uma migration de reversão.
+Como o deploy só acontece pelo pipeline, voltar para uma versão anterior também passa por ele:
+
+1. **Reverter o commit** problemático com `git revert <sha>` e fazer push na `main`. O pipeline roda os testes e publica a versão anterior. É o caminho preferido, porque fica registrado no histórico.
+2. **Republicar uma versão anterior sem novo commit:** na aba **Actions**, abrir a execução do último commit bom e usar **Re-run all jobs**. O workflow refaz o build daquele commit e o publica de novo (vale tanto para `ci-cd.yml` quanto para `main_gatherly-front.yml`).
+3. **Banco de dados:** voltar o código não desfaz migrations. Se uma migration quebrou o schema, é preciso criar uma migration de reversão (ou aplicar `dotnet ef database update <MigrationAnterior>`) antes de republicar a versão antiga da API.
 
 ## Executar o deploy manualmente (em vez de a cada merge)
 

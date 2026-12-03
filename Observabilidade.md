@@ -1,42 +1,46 @@
 # Observabilidade
 
-> ⚠️ **Página com pendência.** O playbook exige uma ferramenta de **monitoramento ou observabilidade** (núcleo comum de engenharia — ex.: New Relic, Datadog, Grafana, Prometheus, Zabbix). Hoje o projeto tem health checks e logs, mas **nenhuma ferramenta de monitoramento configurada**. Complete esta página depois de configurar uma.
+O Gatherly é monitorado com o **Azure Application Insights**, ferramenta de monitoramento e observabilidade (APM) da Azure, ligado ao App Service `gatherly-api`.
 
-## O que já existe
+## Application Insights
 
-### Health checks
+- **Como foi configurado:** habilitado direto no App Service (**Configurações → Application Insights**), conectado ao recurso `gatherly-api`. Para .NET, o App Service instrumenta a aplicação automaticamente, **sem alterar o código** da API.
+- **O que é coletado:**
+  - todas as requisições HTTP, com rota, status e tempo de resposta;
+  - exceções não tratadas, com stack trace;
+  - dependências: chamadas ao PostgreSQL, ao Blob Storage e a serviços externos;
+  - métricas do servidor (CPU, memória, requisições por segundo).
+
+## Health checks
 
 | Endpoint | Verifica |
 |---|---|
 | `GET /health` | A API está no ar |
 | `GET /health/db` | A API consegue conectar ao PostgreSQL |
 
-São usados pelo `docker-compose.yml` (healthcheck do container da API) e podem ser usados por monitores externos de uptime.
+São usados pelo `docker-compose.yml` (healthcheck do container da API) e servem de alvo para testes de disponibilidade.
 
-### Logs
+## Logs
 
-- `ILogger<T>` nos serviços — ações administrativas (suspensão, cancelamento, remoção de comentário) e falhas de armazenamento de imagem são registradas.
-- Em produção, os logs vão para o **Log Stream** do Azure App Service.
+- `ILogger<T>` nos serviços: ações administrativas (suspensão, cancelamento, remoção de comentário) e falhas de armazenamento de imagem são registradas.
+- Em produção, os logs aparecem no **Log Stream** do App Service.
 
-## O que configurar `<escolha uma opção e documente>`
+## Métricas acompanhadas
 
-**Opção recomendada (menor esforço na Azure): Application Insights**
-1. Criar um recurso Application Insights e ligá-lo ao App Service `gatherly-api` (e ao `gatherly-front`).
-2. Adicionar o pacote `Microsoft.ApplicationInsights.AspNetCore` e `builder.Services.AddApplicationInsightsTelemetry();`.
-3. Configurar `APPLICATIONINSIGHTS_CONNECTION_STRING` nas variáveis do App Service.
-4. Criar um **teste de disponibilidade** apontando para `/health` e um **alerta** de falha.
-
-**Alternativas aceitas pelo playbook:** New Relic, Datadog (ambos com plano gratuito), Grafana Cloud + Prometheus.
-
-## Métricas a acompanhar
-
-| Métrica | Ligada a | Meta |
-|---|---|---|
-| Tempo de resposta (p95) | RNF01 / KPI | < 3 s |
-| Disponibilidade | RNF02 | ≥ 95% |
-| Taxa de erros 5xx | Estabilidade | `<definir>` |
-| Falhas no `/health/db` | Banco | 0 |
+| Métrica | Ligada a | Meta | Onde ver |
+|---|---|---|---|
+| Tempo de resposta | RNF01 / KPI | < 3 s | Application Insights → Desempenho |
+| Disponibilidade | RNF02 | ≥ 95% | Application Insights → Disponibilidade / `/health` |
+| Taxa de erros 5xx | Estabilidade | < 1% das requisições | Application Insights → Falhas |
+| Falhas no `/health/db` | Banco | 0 | `/health/db` |
 
 ## Onde ver um erro em produção
 
-`<preencher após configurar: ex. "Application Insights → Failures, filtrando pela operação">`
+1. No portal da Azure, abrir o Application Insights `gatherly-api` → **Investigar → Falhas**.
+2. Filtrar pela operação (ex.: `POST /api/event/create`) ou pelo código de resposta.
+3. Abrir uma ocorrência para ver a exceção, o stack trace e a sequência de chamadas (incluindo a consulta ao banco).
+4. Para acompanhar em tempo real, usar **Live Metrics**; para mensagens do `ILogger`, o **Log Stream** do App Service.
+
+## Próximos passos
+
+- Teste de disponibilidade periódico em `/health`, com alerta por e-mail em caso de falha.
