@@ -70,3 +70,4 @@ Legenda de status: ✅ implementado · 🟡 parcial · ❌ não implementado
 | RN17 | Cada pessoa avalia outra só uma vez por evento | `UserRatingService` + índice único |
 | RN18 | Denúncia com motivo "Outro" exige descrição | `UserReportService` |
 | RN19 | Só administradores criam categorias | `[Authorize(Roles = "Admin")]` no `CategoryController` |
+| RN20 | O cadastro exige o aceite dos termos de uso e da política de privacidade | `Validators.requiredTrue` no formulário de `/register` · termos na página pública `/termos` |

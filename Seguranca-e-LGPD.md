@@ -48,15 +48,24 @@ O ID do usuário vem **sempre do token** (`ICurrentUserService`), nunca do corpo
 
 **Minimização:** a plataforma não coleta documento, telefone nem localização em tempo real.
 
+### Termos de uso e consentimento
+
+- Os **termos de uso e a política de privacidade** ficam na página pública `/termos` (`pages/terms`), acessível sem login.
+- No cadastro (`/register`), o usuário só cria a conta depois de marcar **"Li e estou de acordo com os Termos de uso e a Política de privacidade"** (`Validators.requiredTrue`). Sem o aceite, o formulário não é enviado e mostra uma mensagem de erro (RN20).
+- Os links do checkbox abrem `/termos` em **nova aba**, para o usuário não perder o que já preencheu.
+- A política descreve os dados coletados e a finalidade de cada um (tabela acima), o que não é coletado, a segurança aplicada e os direitos do titular.
+- Contato para dúvidas e pedidos sobre dados pessoais: **gatherlyctl@gmail.com**.
+
 ### Direitos do titular
 
 - **Acesso e correção:** tela `/settings` (`GET/PUT /api/user/me`).
 - **Bloqueio:** administradores podem suspender uma conta, que deixa de autenticar na próxima requisição (RN15).
+- **Exclusão:** por enquanto, solicitada pelo e-mail de contato (gatherlyctl@gmail.com), como informado na política de privacidade.
 
 ### Trabalho futuro
 
 - **Exclusão da conta pelo próprio usuário**, prevista na seção 6.1 da RFC: remoção ou anonimização dos dados pessoais pela tela de configurações. Ainda não implementada.
-- **Termos de uso e política de privacidade** apresentados e aceitos no cadastro.
+- **Registro do aceite dos termos** no banco (data e versão aceita), para comprovar o consentimento. Hoje o aceite é validado só no formulário de cadastro.
 
 ## Acessibilidade (WCAG 2.1)
 
