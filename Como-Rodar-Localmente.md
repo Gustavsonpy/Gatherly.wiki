@@ -53,7 +53,7 @@ cd Gatherly/project
 | API | http://localhost:8080 (`/health`) |
 | PostgreSQL | `localhost:5433` |
 
-> As migrations precisam ser aplicadas no banco (ver passo 4 da opção B, apontando para `localhost:5433`).
+> As migrations precisam ser aplicadas no banco e as categorias cadastradas (ver passos 4 e 6 da opção B, apontando para `localhost:5433`).
 
 ---
 
@@ -116,7 +116,20 @@ npm start
 
 Acesse http://localhost:4200. O front aponta para `http://localhost:5008/api` (`src/environments/environment.ts`).
 
-### 6. Criar um administrador
+### 6. Cadastrar as categorias
+
+As migrations criam a tabela de categorias vazia, e não há tela para cadastrá-las. Sem categorias, não é possível criar eventos. Rode uma vez no banco:
+
+```sql
+INSERT INTO "Categories" ("Id", "Name")
+SELECT gen_random_uuid(), nome
+FROM unnest(ARRAY['Arte', 'Esportes', 'Games', 'Gastronomia', 'Música', 'Tecnologia', 'Variado']) AS nome
+ON CONFLICT ("Name") DO NOTHING;
+```
+
+> Os nomes precisam ser exatamente esses: o ícone de cada categoria na página inicial vem do nome (ex.: `Esportes` → `public/icons/esportes.svg`). Rodar de novo não duplica nada.
+
+### 7. Criar um administrador
 
 Cadastre um usuário pela tela e promova-o no banco:
 

@@ -180,7 +180,7 @@ Notification: User 1──N Notification N──1 Event
 
 ## Migrations
 
-O schema é versionado por migrations do EF Core (25 até 30/11/2026). Principais marcos:
+O schema é versionado por migrations do EF Core (24 até 30/11/2026). Principais marcos:
 
 | Migration | O que fez |
 |---|---|

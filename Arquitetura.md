@@ -82,7 +82,7 @@ app/
 ├── core/          # Serviços HTTP e estado por domínio (auth, event, user, comments, rating,
 │                  #  report, admin, category, places, notification, theme, confirm, forms),
 │                  #  guards e interceptor de autenticação
-├── pages/         # Telas roteadas: homepage, events, my-events, history, settings, register, admin
+├── pages/         # Telas roteadas: homepage, events, my-events, history, settings, register, terms, admin
 ├── features/auth/ # Tela de login
 ├── components/    # Componentes reutilizáveis: card-event, event-carousel, mini-map, report-modal,
 │                  #  user-rating-modal, confirm-modal, notification-bell, sidebar, toaster,

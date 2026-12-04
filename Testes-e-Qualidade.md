@@ -6,10 +6,10 @@ O projeto é desenvolvido com **TDD** (teste primeiro, vermelho → verde → re
 
 Meta do playbook (Web Apps): **75% no backend** e **25% no frontend**.
 
-| Parte | Medido em 01/12/2026 | Meta | Situação |
+| Parte | Medido em 03/12/2026 | Meta | Situação |
 |---|---|---|---|
 | Backend (linhas) | **93,7%** (branches 86,2%) — 321 testes | 75% | ✅ |
-| Frontend (linhas) | **66,4%** (statements 68,4%) — 263 testes em 41 arquivos | 25% | ✅ |
+| Frontend (linhas) | **67,3%** (statements 69,3%) — 284 testes em 42 arquivos | 25% | ✅ |
 
 > A cobertura é recalculada a cada push pelo CI e publicada no [SonarCloud](https://sonarcloud.io/project/overview?id=Gustavsonpy_Gatherly).
 
